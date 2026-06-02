@@ -5,7 +5,11 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "nodemon server.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -16,15 +20,24 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@ibm-cloud/cloudant": "^0.9.3",
+    "@ibm-cloud/cloudant": "^0.12.20",
     "express": "^4.18.2",
     "cors": "^2.8.5",
     "helmet": "^7.1.0",
     "express-rate-limit": "^7.1.5",
-    "dotenv": "^16.3.1"
+    "dotenv": "^16.3.1",
+    "@carbon/react": "^1.67.0",
+    "@carbon/icons-react": "^11.49.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
   },
   "devDependencies": {
-    "nodemon": "^3.0.2"
+    "nodemon": "^3.0.2",
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.2",
+    "sass": "^1.77.8",
+    "concurrently": "^8.2.2"
   },
   "engines": {
     "node": ">=18.0.0"

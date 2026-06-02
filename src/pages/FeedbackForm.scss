@@ -1,0 +1,109 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+
+.feedback-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: $spacing-05;
+  background: $layer;
+}
+
+.feedback-container {
+  width: 100%;
+}
+
+.feedback-card {
+  background: $layer-01;
+  padding: $spacing-07;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.feedback-header {
+  text-align: center;
+  margin-bottom: $spacing-07;
+
+  h1 {
+    @include type-style('heading-04');
+    color: $text-primary;
+    margin-bottom: $spacing-03;
+  }
+
+  p {
+    @include type-style('body-01');
+    color: $text-secondary;
+  }
+}
+
+.form-section {
+  margin-bottom: $spacing-07;
+}
+
+.rating-label {
+  @include type-style('heading-02');
+  color: $text-primary;
+  display: block;
+  margin-bottom: $spacing-05;
+  text-align: center;
+}
+
+.star-rating {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-03;
+  margin-bottom: $spacing-03;
+}
+
+.star-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: $icon-secondary;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: $support-warning;
+    transform: scale(1.1);
+  }
+
+  &:focus {
+    outline: 2px solid $focus;
+    outline-offset: 2px;
+  }
+
+  svg {
+    fill: currentColor;
+  }
+}
+
+.star-button:has(svg[fill]) {
+  color: $support-warning;
+}
+
+.rating-text {
+  @include type-style('body-01');
+  text-align: center;
+  color: $text-secondary;
+  min-height: 1.5rem;
+}
+
+.submit-button {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 672px) {
+  .feedback-card {
+    padding: $spacing-06;
+  }
+
+  .star-button svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+// Made with Bob

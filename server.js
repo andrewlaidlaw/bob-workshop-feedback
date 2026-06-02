@@ -38,7 +38,13 @@ const feedbackLimiter = rateLimit({
 });
 
 // Serve static files
-app.use(express.static(path.join(__dirname, 'public')));
+// In production, serve the built React app
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, 'dist')));
+} else {
+  // In development, the Vite dev server handles the frontend
+  app.use(express.static(path.join(__dirname, 'public')));
+}
 
 // Middleware to check admin password
 const checkAdminAuth = (req, res, next) => {
@@ -218,12 +224,14 @@ app.get('/api/feedback/export/json', checkAdminAuth, async (req, res) => {
 // Serve Frontend Pages
 // ============================================
 
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+// Serve React app for all non-API routes
+app.get('*', (req, res) => {
+  if (process.env.NODE_ENV === 'production') {
+    res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+  } else {
+    // In development, redirect to Vite dev server
+    res.redirect('http://localhost:5173' + req.path);
+  }
 });
 
 // 404 handler
