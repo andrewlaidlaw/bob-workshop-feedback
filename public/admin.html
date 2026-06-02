@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bob Workshop Feedback</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            margin-left: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .stat-value.rating {
+            color: #ffd700;
+        }
+
+        .distribution {
+            margin-top: 15px;
+        }
+
+        .distribution-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .distribution-label {
+            width: 40px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .distribution-bar {
+            flex: 1;
+            height: 24px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0 10px;
+        }
+
+        .distribution-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+
+        .distribution-count {
+            width: 40px;
+            text-align: right;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .actions {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .actions button:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-export {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-refresh {
+            background: #007bff;
+            color: white;
+        }
+
+        .feedback-list {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-list h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .feedback-item {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .feedback-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .feedback-rating {
+            color: #ffd700;
+            font-size: 20px;
+        }
+
+        .feedback-time {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .feedback-comment {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .no-feedback {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <h2>🔐 Admin Login</h2>
+        <div id="loginMessage" class="message error hidden"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required autofocus>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="container hidden">
+        <div class="header">
+            <h1>📊 Feedback Dashboard</h1>
+            <p>Bob Workshop - i-UG i-Power Event</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Responses</h3>
+                <div class="stat-value" id="totalResponses">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Average Rating</h3>
+                <div class="stat-value rating" id="averageRating">0.0 ★</div>
+            </div>
+            <div class="stat-card">
+                <h3>Rating Distribution</h3>
+                <div class="distribution" id="distribution"></div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn-refresh" onclick="refreshData()">🔄 Refresh</button>
+            <button class="btn-export" onclick="exportCSV()">📥 Export CSV</button>
+            <button class="btn-export" onclick="exportJSON()">📥 Export JSON</button>
+            <button class="btn-secondary" onclick="logout()">🚪 Logout</button>
+        </div>
+
+        <div class="feedback-list">
+            <h2>Recent Feedback</h2>
+            <div id="feedbackContainer">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading feedback...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let adminPassword = '';
+        let autoRefreshInterval = null;
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/api/feedback/stats', {
+                    headers: {
+                        'X-Admin-Password': password
+                    }
+                });
+
+                if (response.ok) {
+                    adminPassword = password;
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('dashboard').classList.remove('hidden');
+                    loadDashboard();
+                    startAutoRefresh();
+                } else {
+                    showLoginError('Invalid password');
+                }
+            } catch (error) {
+                showLoginError('Connection error. Please try again.');
+            }
+        });
+
+        function showLoginError(message) {
+            const messageDiv = document.getElementById('loginMessage');
+            messageDiv.textContent = message;
+            messageDiv.classList.remove('hidden');
+        }
+
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                const [statsResponse, feedbackResponse] = await Promise.all([
+                    fetch('/api/feedback/stats', {
+                        headers: { 'X-Admin-Password': adminPassword }
+                    }),
+                    fetch('/api/feedback', {
+                        headers: { 'X-Admin-Password': adminPassword }
+                    })
+                ]);
+
+                if (!statsResponse.ok || !feedbackResponse.ok) {
+                    throw new Error('Failed to load data');
+                }
+
+                const stats = await statsResponse.json();
+                const feedback = await feedbackResponse.json();
+
+                updateStats(stats.data);
+                updateFeedbackList(feedback.data);
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                document.getElementById('feedbackContainer').innerHTML = 
+                    '<div class="no-feedback">Failed to load data. Please refresh.</div>';
+            }
+        }
+
+        function updateStats(stats) {
+            document.getElementById('totalResponses').textContent = stats.total;
+            document.getElementById('averageRating').textContent = 
+                stats.total > 0 ? `${stats.average} ★` : '0.0 ★';
+
+            const distributionDiv = document.getElementById('distribution');
+            distributionDiv.innerHTML = '';
+
+            const maxCount = Math.max(...Object.values(stats.distribution));
+
+            for (let i = 5; i >= 1; i--) {
+                const count = stats.distribution[i] || 0;
+                const percentage = stats.total > 0 ? (count / stats.total) * 100 : 0;
+
+                const item = document.createElement('div');
+                item.className = 'distribution-item';
+                item.innerHTML = `
+                    <div class="distribution-label">${i}★</div>
+                    <div class="distribution-bar">
+                        <div class="distribution-fill" style="width: ${percentage}%"></div>
+                    </div>
+                    <div class="distribution-count">${count}</div>
+                `;
+                distributionDiv.appendChild(item);
+            }
+        }
+
+        function updateFeedbackList(feedbackData) {
+            const container = document.getElementById('feedbackContainer');
+
+            if (feedbackData.length === 0) {
+                container.innerHTML = '<div class="no-feedback">No feedback yet</div>';
+                return;
+            }
+
+            container.innerHTML = feedbackData.map(item => {
+                const stars = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
+                const time = formatTime(item.timestamp);
+                const comment = item.comment || '<em>No comment</em>';
+
+                return `
+                    <div class="feedback-item">
+                        <div class="feedback-header">
+                            <div class="feedback-rating">${stars}</div>
+                            <div class="feedback-time">${time}</div>
+                        </div>
+                        <div class="feedback-comment">${escapeHtml(comment)}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000); // seconds
+
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return `${Math.floor(diff / 60)} minutes ago`;
+            if (diff < 86400) return `${Math.floor(diff / 3600)} hours ago`;
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Actions
+        function refreshData() {
+            loadDashboard();
+        }
+
+        async function exportCSV() {
+            try {
+                const response = await fetch('/api/feedback/export/csv', {
+                    headers: { 'X-Admin-Password': adminPassword }
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    downloadFile(blob, `feedback-${Date.now()}.csv`);
+                }
+            } catch (error) {
+                alert('Failed to export CSV');
+            }
+        }
+
+        async function exportJSON() {
+            try {
+                const response = await fetch('/api/feedback/export/json', {
+                    headers: { 'X-Admin-Password': adminPassword }
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    downloadFile(blob, `feedback-${Date.now()}.json`);
+                }
+            } catch (error) {
+                alert('Failed to export JSON');
+            }
+        }
+
+        function downloadFile(blob, filename) {
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+
+        function logout() {
+            adminPassword = '';
+            stopAutoRefresh();
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('password').value = '';
+        }
+
+        // Auto-refresh every 30 seconds
+        function startAutoRefresh() {
+            autoRefreshInterval = setInterval(() => {
+                loadDashboard();
+            }, 30000);
+        }
+
+        function stopAutoRefresh() {
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+                autoRefreshInterval = null;
+            }
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            stopAutoRefresh();
+        });
+    </script>
+</body>
+</html>
